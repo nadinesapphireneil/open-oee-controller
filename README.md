@@ -1,4 +1,7 @@
 # OpenOEE
+[![CI](https://github.com/nadinesapphireneil/open-oee-controller/actions/workflows/ci.yml/badge.svg)](https://github.com/nadinesapphireneil/open-oee-controller/actions/workflows/ci.yml)
+
+[**Live Demo — Try OpenOEE**](https://nadinesapphireneil.github.io/open-oee-controller/)
 
 **Hardware-independent production performance analytics**
 
