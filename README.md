@@ -88,7 +88,14 @@ npx playwright install chromium
 node tests/browser.smoke.cjs
 ```
 
-A GitHub Actions workflow is included under `.github/workflows/ci.yml` for the same core and browser checks. These run after the workflow is uploaded and Actions is enabled. Check CI results before declaring browser compatibility. This development environment could not launch a real Chromium executable, so browser checks remain pending until run on a compatible host.
+GitHub Actions runs the core and UI contract tests and a Playwright Chromium smoke test on pushes and pull requests. The initial CI run passed.
+
+A manual iPad Safari smoke test also passed the documented cases. A minor date-input layout issue was observed.
+
+- [Manual iPad Safari Test Report](tests/manual-ipad-test.md)
+- [Known Issue #1](https://github.com/nadinesapphireneil/open-oee-controller/issues/1)
+
+Broader browser, device, accessibility, and real-world process validation is still required before production deployment.
 
 ## Contributing
 
