@@ -14,3 +14,17 @@ input[type="date"] {
 .form-grid > * {
   min-width: 0;
 }
+/* Additional Safari date input fix */
+.filterbar input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.filterbar input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
