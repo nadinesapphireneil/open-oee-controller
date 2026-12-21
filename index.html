@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="OpenOEE: independent production performance analysis for any manufacturing process."><meta name="color-scheme" content="light"><title>OpenOEE — Production intelligence</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="mark" aria-hidden="true">O<span></span></span><span>OpenOEE<small>PRODUCTION INTELLIGENCE</small></span></a>
+  <div class="workspace"><span class="workspace-icon">▦</span><div><b>Operations workspace</b><small>Local analytics</small></div></div>
+  <nav aria-label="Sections"><a href="#overview" class="active"><span>▥</span> Overview</a><a href="#equipment"><span>◫</span> Equipment</a><a href="#records"><span>≡</span> Shift records</a><a href="#settings"><span>⚙</span> Method & settings</a></nav>
+  <div class="sidebar-foot"><span class="online-dot"></span> No server required<small>Open-source · v0.2.0-beta</small></div>
+</aside>
+<main>
+  <div class="topbar"><span>Operations / <b>Overview</b></span><div class="top-actions"><span class="pill" id="mode-label">DEMO WORKSPACE</span><button type="button" class="ghost" id="mode-toggle">Open my workspace</button></div></div>
+  <section id="overview">
+    <header class="page-head"><div><h1>Production overview</h1><p>Equipment effectiveness and production loss analysis.</p></div><button class="primary" id="new-record">＋ Add shift record</button></header>
+    <div class="filterbar"><label>Equipment<select id="line-filter"><option value="">All equipment</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button type="button" class="secondary" id="reset">Reset</button><span id="scope" class="muted"></span></div>
+    <div class="notice" id="notice" role="status" hidden></div>
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+    <div class="analytics">
+      <article class="panel"><div class="panel-head"><div><h2>OEE trend</h2><p class="sub">Daily planned-time-weighted effectiveness</p></div><span class="legend"><i></i> OEE <i class="target"></i> Target</span></div><div id="trend"></div><p class="chart-summary" id="trend-summary"></p></article>
+      <article class="panel"><div class="panel-head"><div><h2>Production time</h2><p class="sub">Losses and fully productive time</p></div><span class="unit">MIN</span></div><div id="losses"></div></article>
+    </div>
+  </section>
+  <section id="equipment" class="panel section-panel"><div class="panel-head"><div><h2>Equipment performance</h2><p class="sub">Compared over the selected period</p></div><span class="unit" id="equipment-count"></span></div><div class="table-wrap"><table><thead><tr><th scope="col">Equipment</th><th scope="col">OEE</th><th scope="col">Availability</th><th scope="col">Performance</th><th scope="col">Quality*</th><th scope="col">Good units</th><th scope="col">Flagged</th></tr></thead><tbody id="equipment-body"></tbody></table></div></section>
+  <section id="records" class="panel section-panel"><div class="panel-head records-head"><div><h2>Shift records</h2><p class="sub">One record per equipment, date, period and product.</p></div><div class="buttons"><button class="secondary" id="import">Import CSV</button><button class="secondary" id="export">Export selected</button><button class="secondary" id="template">CSV template</button><input type="file" id="file" accept=".csv,text/csv" hidden></div></div>
+    <div class="search-row"><input id="query" placeholder="Search equipment, product, or date" aria-label="Search shift records"><span id="record-count" class="muted"></span></div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Equipment / product</th><th scope="col">Period</th><th scope="col">Planned min</th><th scope="col">OEE</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="record-body"></tbody></table></div>
+    <div id="pagination" class="pagination"></div><p id="status" class="muted" role="status"></p>
+  </section>
+  <section id="settings" class="panel section-panel"><div class="panel-head"><h2>Method & settings</h2></div><div class="settings-grid"><div><h3>OEE target</h3><p class="sub">Set a target for your own process, not a universal industry threshold.</p><label class="target-input">Target (%)<input id="target" type="number" min="0" max="100" step="1" value="85"></label></div><div><h3>Measurement rules</h3><p>Each record must use a consistent ideal cycle time. Split periods when products or ideal rates change. Avoid overlapping periods for the same equipment.</p><p>*For mixed products, quality is weighted by ideal production time. Unit yield is displayed separately.</p></div></div>
+    <details><summary>Calculation definitions and limitations</summary><div class="method"><p><b>Availability:</b> total runtime ÷ total planned time.</p><p><b>Performance:</b> total ideal time of all units ÷ total runtime.</p><p><b>Quality (time-weighted):</b> ideal time of good units ÷ ideal time of all units.</p><p><b>OEE:</b> ideal time of good units ÷ planned production time. With valid nonzero factors, this equals their product.</p><p>Performance above 100% is flagged and the record is excluded from aggregate metrics. Empty denominators are shown as “—”; zero output still yields zero OEE if production was planned. Totals across equipment represent machine-minutes, not elapsed wall-clock time. This beta uses manual and CSV data only. It does not control equipment or provide safety functions.</p></div></details>
+  </section>
+  <footer>OpenOEE v0.2.0-beta · Independent project · MIT license</footer>
+</main></div>
+<dialog id="editor"><form id="record-form"><div class="dialog-head"><div><h2 id="editor-title">Add shift record</h2><p class="sub">Enter first-pass production counts and measured times.</p></div><button type="button" class="ghost" id="close-editor" aria-label="Close editor">✕</button></div>
+<div class="form-grid"><label>Equipment<input name="name" required maxlength="120" placeholder="Line 01"></label><label>Date<input name="date" required type="date"></label><label>Period / shift ID<input name="shift" required maxlength="120" placeholder="Day / segment 1"></label><label>Product<input name="product" required maxlength="120" placeholder="Item A"></label><label>Planned time (min)<input name="planned" required min="0.000001" step="any" type="number"></label><label>Downtime (min)<input name="stop" required min="0" step="any" type="number"></label><label>Ideal cycle (sec/unit)<input name="cycle" required min="0.000001" step="any" type="number"></label><label>Total units<input name="total" required min="0" step="1" type="number"></label><label>First-pass good units<input name="good" required min="0" step="1" type="number"></label></div>
+<div id="editor-preview" class="preview" aria-live="polite">Enter valid inputs to preview OEE.</div><p id="form-error" role="alert" class="error" hidden></p><div class="dialog-actions"><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit">Save record</button></div></form></dialog>
+<script src="core.js"></script><script src="app.js"></script>
+</body></html>
