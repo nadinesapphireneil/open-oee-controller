@@ -28,3 +28,17 @@ input[type="date"] {
 .filterbar input[type="date"]::-webkit-date-and-time-value {
   text-align: left;
 }
+/* Fix Safari date input in shift record form */
+.form-grid input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.form-grid input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
